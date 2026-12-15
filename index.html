@@ -1,0 +1,70 @@
+<!doctype html><html lang=zh-CN><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>入画 · 捣练图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5ecd9;color:#412d20;font:16px "Songti SC",STSong,serif;user-select:none;overflow:hidden}body:before{content:"";position:fixed;inset:0;background:url(scroll.jpg) 94% center/auto 100%;opacity:.17;z-index:-1}
+header,footer,nav,#rail{display:flex;align-items:center;justify-content:space-between}header{height:13vh;padding:0 5vw}b{font-size:clamp(23px,3vw,44px);letter-spacing:.16em;display:flex;align-items:center}i{font:15px/1.12 "Kaiti SC",serif;background:#973a29;color:#fff1d7;border-radius:4px;padding:4px;writing-mode:vertical-rl;margin-right:13px;transform:rotate(-4deg)}
+button,input{font:inherit;color:inherit;background:none;border:0;cursor:pointer;letter-spacing:.1em;padding:10px}button:hover{color:#ad4129}#cam,.red{border:1px solid #a47c56;border-radius:30px;padding:10px 19px;font-size:14px}.red,.red:hover{background:#913421;color:#fff3d6}
+main{position:relative;height:58vh;overflow:hidden;background:#a17b53;box-shadow:0 4px 18px #43240438;cursor:grab;touch-action:none}main:after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 27px #44240044;border-block:4px double #edcf9980}
+#art{height:100%;position:absolute;pointer-events:none}footer{height:29vh;flex-direction:column;justify-content:space-evenly}nav{width:min(760px,98vw)}nav button{font-size:clamp(16px,2.1vw,27px);display:flex;align-items:center;gap:12px}nav small{border:1px solid #9a3926;color:#9a3926;padding:4px;font-size:14px;border-radius:50%}nav:before,nav:after,nav span{content:"";width:8%;height:1px;background:#ba9767}#rail{width:min(88%,1050px);gap:12px}#map{background:url(scroll.jpg) center/100% 100%;position:relative;flex:1;height:5vh;cursor:crosshair;touch-action:none}#lens{position:absolute;inset:-4px auto;border:2px solid #963420;outline:1px solid ivory;box-shadow:0 1px 6px #5323}#hint{font-size:14px;letter-spacing:.14em;color:#795a3b}
+#game{position:absolute;inset:0;background:radial-gradient(#bc945f,#513420);text-align:center;cursor:pointer}#film{height:100%;max-width:100%;object-fit:contain}#thread{position:absolute;left:10%;bottom:7%;width:80%;height:22%;background:#fff4dce6;border-radius:4px}#gift{position:absolute;inset:0;background:#36241099;display:flex;align-items:center;justify-content:center;gap:8vw;color:white}#silk{background:linear-gradient(112deg,#e7cba4,#fffaf0,#ead6b7,#fff7db);padding:30px 4vw;color:#862f1b;box-shadow:0 8px 30px #3228;cursor:grab;animation:rise .6s}#target{border:1px dashed;padding:25px}#dot{position:fixed;width:24px;height:24px;border:3px solid white;border-radius:50%;box-shadow:0 0 8px red;pointer-events:none}#bar{width:60%;height:4px;background:#cfba98}#fill{background:#993929;height:100%;transition:width .2s}#tools{display:flex;align-items:center;gap:1vw}#text{text-align:center;padding:0 10px;line-height:1.7}[hidden]{display:none!important}@keyframes rise{from{opacity:0;translate:0 50px}}@media(max-width:620px){nav button{gap:4px;padding:4px}nav:before,nav:after,#count{display:none}nav{justify-content:space-around}#hint{font-size:12px}#cam{padding:8px}#text{font-size:14px}}
+
+#silk{width:min(40vw,34vh,300px);padding:7px 7px 12px;background:#f8ecd5;letter-spacing:.18em;font-size:clamp(12px,2vh,19px);line-height:1.3}
+#silk:before{content:"";display:block;pointer-events:none;aspect-ratio:1;margin-bottom:10px;background:url(silk.png) var(--pos) center/300% auto no-repeat}
+#silk[data-part="2"]:before{background-image:url("https://i.pinimg.com/736x/2a/61/42/2a614292dd3b23ff983e2623277930c7.jpg"),url(silk.png);background-size:cover,300% auto;background-position:center,right center}
+
+#sheet{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(#f9eedfd9,#f6eddee8),url(scroll.jpg) 95% center/auto 150%;cursor:default}
+#sheet canvas{width:100%;position:absolute;top:50%;transform:translateY(-50%)}
+#sheet img{position:absolute;width:38%;transform:translate(-21.3%,-60.2%);filter:brightness(1.06);mix-blend-mode:multiply;pointer-events:none}
+#sheet span{color:#9c7959;letter-spacing:.35em}
+#author{width:min(47vw,240px);border-bottom:1px solid #946740;outline:none;cursor:text}
+#author:focus{border-color:#a23019}
+button:disabled{opacity:.5;cursor:default}
+
+#game:has(#sheet){background:#725338}
+#game:has(#sheet) #thread,#game:has(#sheet) #film{visibility:hidden}
+#sheet{width:min(96vw,122vh);height:min(42.66667vw,54.22222vh);aspect-ratio:9/4;margin:auto;background:#f4e5c9;box-shadow:0 5px 22px #26170e66}
+#sheet img{width:25%}
+#sheet span{position:absolute;right:8%;bottom:12%;font: min(2.5vw,3vh) MaShan,serif}
+#thread{background:repeating-linear-gradient(90deg,#9755020d 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#9755020d 0 1px,transparent 1px 3px),linear-gradient(115deg,#ecd5ab,#fff5e0,#efdab7);box-shadow:inset 0 0 16px #955d2838,0 5px 16px #48271335;border-block:3px double #b99861;overflow:visible}
+#music{font:21px Georgia,serif;border:1px solid #a47c56;border-radius:50%;width:36px;height:36px;padding:0;position:relative}
+#music[aria-pressed=true]{background:#913421;color:#fff3d6}
+#music[aria-pressed=false]:after{content:"";position:absolute;width:24px;height:1px;left:5px;top:16px;background:currentColor;transform:rotate(-45deg)}
+@media(max-width:480px){header{padding:0 2vw}#full{padding:4px}#tools{gap:3px}#cam{font-size:12px;padding:7px}header b{font-size:19px}header i{margin-right:5px}}
+body.opening header,body.opening footer{visibility:hidden}
+body.opening main{clip-path:inset(0 50%);animation:unfurl 2.25s .32s cubic-bezier(.58,.04,.19,1) both}
+@keyframes unfurl{to{clip-path:inset(0 0)}}
+#prologue{position:fixed;inset:0;padding:0;border:0;width:100vw;height:100%;max-width:none;max-height:none;background:transparent;color:inherit;text-align:center;overflow:hidden}
+#prologue::backdrop{background:transparent}
+#prologue h1{margin:0;height:13vh;display:flex;align-items:center;justify-content:center;font:clamp(24px,5vh,52px) MaShan,"Songti SC",serif;letter-spacing:.14em}
+.roller{position:absolute;top:11.5vh;height:61vh;width:clamp(24px,3.3vw,58px);left:50%;background:linear-gradient(90deg,#694120,#bd9252 10%,#f0d89d 36%,#fff0bd 48%,#d6ad65 76%,#75512c 98%);box-shadow:0 5px 13px #48260166,inset 0 0 3px #55371d;border-radius:4px;animation:roll 2.25s .32s cubic-bezier(.58,.04,.19,1) both}
+.roller.left{left:auto;right:50%;animation-name:rollLeft}
+.roller:before,.roller:after{content:"";position:absolute;width:78%;left:11%;height:5%;top:-5%;background:linear-gradient(90deg,#321910,#975634,#472215 60%,#23140e);border-radius:3px;border-block:2px solid #be8b43;box-shadow:0 1px 4px #542d1966}
+.roller:after{top:100%}
+@keyframes roll{to{left:100%}}
+@keyframes rollLeft{to{right:100%}}
+#listen{position:absolute;bottom:0;width:100%;height:26vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}
+#listen p{margin:0;font-size:clamp(14px,2.3vh,20px);letter-spacing:.09em}
+#listen button{padding:11px 21px;margin:0 4px;font-size:clamp(14px,2.1vh,18px)}
+#quiet{border:1px solid #ae8359;border-radius:30px}
+@media(prefers-reduced-motion:reduce){body.opening main,.roller{animation-duration:1ms;animation-delay:0s}}
+
+#listen{height:26vh;gap:1vh}
+#listen label{cursor:pointer;color:#87321d;font-weight:bold}
+#useHands{accent-color:#903622;vertical-align:middle;width:18px;height:18px}
+#listen p,#hint{font-size:clamp(12px,1.8vh,16px);letter-spacing:.04em;text-align:center}
+#aim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none;text-align:center;color:white;text-shadow:0 1px 4px #351d0b}
+#aim:before{content:"";display:block;width:44px;height:44px;margin:0 auto 9px;border-radius:50%;background:conic-gradient(#ffcc62 var(--arc,0%),#fffc 0);mask:radial-gradient(transparent 55%,black 57%);box-shadow:0 0 12px #743}
+#aim span{background:#382211be;border-radius:18px;padding:5px 14px;white-space:nowrap}
+@media(max-height:550px),(max-width:520px){#listen button{padding:6px 10px}#listen{gap:3px}#listen label{font-size:14px}#listen p{max-width:94vw}}
+</style><body class="opening">
+<dialog id="prologue" aria-labelledby="openingTitle"><h1 id="openingTitle"><i>入画</i>捣练图</h1>
+<div class="roller left"></div><div class="roller"></div>
+<div id="listen"><label><input type="checkbox" id="useHands"> 开启手势体验（需允许摄像头）</label><p>张掌左右移动画卷，将人物对准中央圆环，握拳半秒进入</p><div><button id="listenOn" class="red">♫ 开启声音进入</button><button id="quiet">静音进入</button></div></div></dialog>
+<script>document.getElementById('prologue').showModal()</script>
+
+<audio id="bgm" src="bgm-loop.mp3" preload="auto" loop></audio><header><b><i>入画</i>捣练图</b><div id=tools><span id=count></span><button id="music" aria-label="音乐与音效" aria-pressed="false" title="播放背景音乐">♫</button><button id=cam>◎ 开启手势</button><button id=full aria-label="全屏">⛶</button></div></header>
+<main id=stage><img id=art src=scroll.jpg draggable=false alt="捣练图全卷"><section id=game hidden><video id=film playsinline muted></video><svg id=thread hidden viewBox="0 0 600 100" preserveAspectRatio="none"></svg><div id=gift hidden><div id=silk></div><button id=target></button></div></section><div id="aim" hidden><span></span></div></main>
+<footer id=home><nav><button onclick="enter(2)"><small>叁</small>扯布熨练</button><span></span><button onclick="enter(1)"><small>贰</small>络线缝制</button><span></span><button onclick="enter(0)"><small>壹</small>捣练</button></nav>
+<div id=rail><button id=prev>←</button><div id=map><div id=lens></div></div><button id=next>→</button></div><div id=hint>左右拖动画卷 · 点击人物入画体验</div></footer>
+<footer id=play hidden><b id=titleText></b><div id=text></div><div id=bar><div id=fill></div></div><div><button id=back>← 返回长卷</button>　<button class=red id=again>重新体验</button></div></footer>
+<video hidden muted playsinline id=feed></video><div hidden id=dot></div>
+<script src=paths.js></script><script src=font.js></script><script src=sign.js></script><script src=app.js></script></html>
